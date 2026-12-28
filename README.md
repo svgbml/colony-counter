@@ -4,6 +4,10 @@ Telt de kolonies op een foto van een petrischaal. Daarna verbeter je de telling 
 
 *English: counts the colonies in a photo of a Petri dish, after which you correct the count by clicking. Use the English button at the top right.*
 
+<!-- screenshots:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png"><img src="docs/screenshots/overview.png" alt="Het voorbeeld in Kolonieteller" width="1200"></picture>
+<!-- screenshots:end -->
+
 ## Gebruiken
 
 1. Download `Colony-Counter.html` bij [Releases](../../releases/latest).
