@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>Kolonieteller</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div id="update" role="status" hidden>
+    <p id="updateText"></p>
+    <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+    <button type="button" id="updateLater" data-t="updateLater"></button>
+  </div>
+  <div id="stage">
+    <canvas id="view" role="img"></canvas>
+    <div id="start">
+      <h2 data-t="startTitle"></h2>
+      <p data-t="startText"></p>
+      <button type="button" id="example" class="act" data-t="example"></button>
+      <p class="dim" data-t="privacy"></p>
+    </div>
+    <div id="tools" hidden>
+      <div id="modes" class="seg" role="radiogroup"></div>
+      <div class="seg">
+        <button type="button" id="undo" data-t="undo"></button>
+        <button type="button" id="less" aria-label="−">−</button>
+        <button type="button" id="fit" data-t="fit"></button>
+        <button type="button" id="more" aria-label="+">+</button>
+      </div>
+    </div>
+  </div>
+  <p id="tip" hidden></p>
+  <nav id="plates" hidden></nav>
+</main>
+<aside id="side">
+  <header>
+    <h1 data-t="app"></h1>
+    <button type="button" id="help" data-t="help"></button>
+    <button type="button" id="lang"></button>
+  </header>
+  <div id="tally" aria-hidden="true"><div id="drums"></div></div>
+  <p id="count" class="sr" aria-live="polite"></p>
+  <p id="parts"></p>
+  <div id="work" hidden>
+    <label class="slide"><span data-t="sensitivity"></span><input type="range" id="cut" min="5" max="95">
+      <span class="ends"><span data-t="fewer"></span><span data-t="moreFound"></span></span></label>
+    <label class="field"><span data-t="which"></span><select id="which"></select></label>
+    <p id="other" class="dim" hidden></p>
+    <label class="check"><input type="checkbox" id="split"><span data-t="split"></span></label>
+    <div id="groups" hidden>
+      <label><i class="ring one"></i><input id="name0"><b id="n0"></b></label>
+      <label><i class="ring two"></i><input id="name1"><b id="n1"></b></label>
+    </div>
+    <div class="cfu">
+      <label class="field"><span data-t="plateName"></span><input id="plateName"></label>
+      <label class="field"><span data-t="dilution"></span><input id="dilution" placeholder="10^-5" autocomplete="off"></label>
+      <label class="field"><span data-t="volume"></span><input id="volume" placeholder="0,1" inputmode="decimal" autocomplete="off"></label>
+      <p id="cfu" role="status"></p>
+    </div>
+    <div class="row">
+      <button type="button" id="savePicture" data-t="savePicture"></button>
+      <button type="button" id="save" data-t="save"></button>
+      <button type="button" id="drop" data-t="drop"></button>
+    </div>
+  </div>
+  <p id="status" role="status"></p>
+  <footer>
+    <label class="file act"><span data-t="choose"></span><input type="file" id="files" accept="image/*" multiple></label>
+    <button type="button" id="clear" data-t="clear"></button>
+    <label class="pick"><span data-t="theme"></span><select id="theme"></select></label>
+  </footer>
+</aside>
+<div id="hint" hidden data-t="release"></div>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="howTitle"></h3><ul id="how"></ul>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="sourceTitle"></h3><p data-t="source"></p>
+  <p><a href="https://doi.org/10.1038/s41597-023-02404-8" target="_blank" rel="noreferrer">Makrai et al. (2023), Scientific Data 10, 497</a></p>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="model.js"></script>
+<script src="count.js"></script>
+<script src="example.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

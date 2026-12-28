@@ -1,0 +1,22 @@
+{
+  "build": "node build.js",
+  "page": "dist/Colony-Counter.html",
+  "dark": true,
+  "shots": [
+    {
+      "name": "overview",
+      "alt": "Het voorbeeld in Kolonieteller",
+      "steps": [
+        {
+          "click": "#example"
+        },
+        {
+          "wait": "body:not([data-busy])"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}

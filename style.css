@@ -1,0 +1,106 @@
+/* After the lit colony counter on a lab bench: a glass plate with a counting grid, and an enamel panel with a tally counter. */
+:root {
+  color-scheme: light;
+  --bench: #b7c5c4; --line: #a3b4b3; --enamel: #e3eae8; --well: #f3f7f6; --edge: #8fa3a3; --ink: #14323a; --soft: #48636a;
+  --press: #14323a; --onpress: #f3f7f6; --focus: #a3260f;
+  --dial: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+:root[data-theme="dark"] { color-scheme: dark; --bench: #142226; --line: #1f3237; --enamel: #20343a; --well: #15262b; --edge: #47636a; --ink: #e2ecea; --soft: #a5bcbd; --press: #cfe0de; --onpress: #14262b; --focus: #ff9d85; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --bench: #142226; --line: #1f3237; --enamel: #20343a; --well: #15262b; --edge: #47636a; --ink: #e2ecea; --soft: #a5bcbd; --press: #cfe0de; --onpress: #14262b; --focus: #ff9d85; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 332px; background: var(--bench); color: var(--ink); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; }
+button, input, select, .file { font: inherit; color: inherit; }
+button, .file { display: inline-block; border: 1px solid var(--edge); border-radius: 4px; background: var(--well); padding: 6px 11px; cursor: pointer; text-align: center; }
+button:hover:not(:disabled), .file:hover { border-color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+.act { background: var(--press); color: var(--onpress); border-color: var(--press); }
+:focus-visible, .file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dim { color: var(--soft); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* the glass plate */
+main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden;
+  background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 48px); }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#start { position: absolute; inset: 0; margin: auto; width: min(500px, 88vmin, 94%); aspect-ratio: 1; border-radius: 50%; border: 7px double var(--edge); background: var(--well); padding: 12%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 13px; }
+#start h2 { font: 600 27px/1.12 var(--dial); text-wrap: balance; }
+#start .dim { font-size: 13.5px; }
+#tools { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; pointer-events: none; }
+#tools button:disabled { opacity: 1; color: var(--edge); }
+.seg { display: flex; pointer-events: auto; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 4px 0 0 4px; margin: 0; }
+.seg button:last-child { border-radius: 0 4px 4px 0; }
+.seg [aria-checked="true"] { background: var(--press); color: var(--onpress); border-color: var(--press); }
+#tip { background: var(--enamel); border-top: 1px solid var(--edge); padding: 6px 12px; font-size: 13.5px; }
+#plates { display: flex; gap: 8px; overflow-x: auto; padding: 9px 12px; background: var(--enamel); border-top: 1px solid var(--edge); }
+#plates button { flex: none; display: grid; grid-template-columns: 44px auto; column-gap: 9px; align-items: center; text-align: left; padding: 5px 12px 5px 5px; }
+#plates canvas { width: 44px; height: 44px; border-radius: 50%; grid-row: 1 / 3; }
+#plates b { font: 600 19px/1 var(--dial); align-self: end; }
+#plates span { font-size: 12.5px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; align-self: start; }
+#plates [aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+/* the panel */
+#side { min-height: 0; overflow-y: auto; background: var(--enamel); border-left: 1px solid var(--edge); padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; align-items: center; gap: 6px; }
+h1 { font: 600 20px/1.1 var(--dial); flex: 1; }
+header button { padding: 3px 8px; font-size: 13.5px; }
+#tally { align-self: center; padding: 11px 13px; border-radius: 9px; background: linear-gradient(#e9eeee, #8f9c9e 45%, #c4cdce); border: 1px solid #66777a; }
+#drums { display: flex; gap: 3px; background: #0b1214; padding: 5px; border-radius: 4px; }
+.drum { width: 46px; height: 64px; overflow: hidden; border-radius: 2px; background: #f4f3ec; color: #14191b; position: relative; }
+.drum:last-child { background: #a3260f; color: #fff; }
+.drum::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000a, #0000 28% 72%, #000a); }
+.drum div { transition: transform .35s cubic-bezier(.3, 1.2, .5, 1); font: 600 50px/64px var(--dial); text-align: center; white-space: pre; }
+#parts { text-align: center; font-size: 13.5px; color: var(--soft); min-height: 1.45em; }
+#work { display: flex; flex-direction: column; gap: 14px; }
+.slide { display: block; }
+.slide input { width: 100%; accent-color: var(--press); margin: 4px 0 0; }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--soft); }
+.field { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 8px; }
+.field input, .field select, #groups input, .pick select { width: 100%; min-width: 0; border: 1px solid var(--edge); border-radius: 4px; background: var(--well); padding: 5px 8px; }
+.check { display: flex; gap: 8px; align-items: baseline; }
+.check input { accent-color: var(--press); }
+#groups { display: grid; gap: 6px; }
+#groups label { display: grid; grid-template-columns: 18px minmax(0, 1fr) 46px; gap: 8px; align-items: center; }
+#groups b { font: 600 20px/1 var(--dial); text-align: right; }
+.ring { width: 16px; height: 16px; border: 3px solid #00c4d6; border-radius: 50%; box-shadow: 0 0 0 1px #0b1214; }
+.ring.two { border-color: #ffd21f; border-radius: 0; transform: rotate(45deg) scale(.8); }
+.cfu { display: grid; gap: 7px; border-top: 1px solid var(--edge); padding-top: 14px; }
+#cfu { font: 600 18px/1.3 var(--dial); min-height: 1.3em; }
+#other { font-size: 13.5px; margin-top: -8px; }
+#status { font-size: 13.5px; color: var(--soft); }
+#status:empty { display: none; }
+footer { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+footer .file { flex: 1; }
+.pick { flex-basis: 100%; display: grid; grid-template-columns: 112px 1fr; gap: 8px; align-items: center; font-size: 13.5px; color: var(--soft); }
+
+#update { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: var(--enamel); border-bottom: 1px solid var(--edge); }
+#update p { flex: 1 1 260px; }
+#hint { position: fixed; inset: 0; display: grid; place-items: center; background: #14323ae0; color: #fff; font: 600 34px var(--dial); z-index: 9; pointer-events: none; }
+dialog { max-width: 620px; width: calc(100% - 24px); max-height: calc(100dvh - 24px); border: 1px solid var(--edge); border-radius: 6px; background: var(--enamel); color: var(--ink); padding: 22px 26px; }
+dialog::backdrop { background: #0b1214a0; }
+dialog h2 { font: 600 24px/1.1 var(--dial); }
+dialog h3 { font: 600 17px/1.2 var(--dial); margin: 18px 0 5px; }
+dialog ul { padding-left: 19px; display: grid; gap: 4px; }
+dialog form { margin-top: 20px; }
+a { color: inherit; }
+
+@media (max-width: 760px) {
+  body { display: block; height: auto; }
+  #stage { height: 100vw; min-height: 400px; max-height: 72dvh; flex: none; }
+  #side { border-left: 0; border-top: 1px solid var(--edge); overflow: visible; }
+  #tools { left: 6px; right: 6px; top: 6px; gap: 5px; }
+  .seg button { padding: 7px 9px; font-size: 14px; }
+  #start { padding: 9%; gap: 9px; }
+  #start h2 { font-size: 22px; }
+  #start p { font-size: 14px; }
+  .field input, .field select, #groups input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .drum div { transition: none; } }
